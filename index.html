@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cyan 的專案櫃</title>
+<meta name="claude:search" content="A portfolio page for Cyan's public GitHub projects, sorted into six categories. Each card has a hand-drawn icon that moves on hover, a link to the live web page and a link to the GitHub repository. Visitors filter by category or search. Bright cyan hero with a toy shelf of all the icons. Also: project gallery, link hub, 作品集.">
+<meta name="description" content="Cyan 在 GitHub 上的公開專案：AI 與自動化、語言學習、數據筆記、旅行、小工具與個人網站。">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@500;800&family=Noto+Sans+TC:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#08242b);--ink:light-dark(#0b2b33,#e9fafc);--soft:light-dark(#46636a,#a5c6cc);--card:light-dark(#fff,#0f323b);--line:light-dark(#cfe3e6,#24505a);--cy:light-dark(#14c4dc,#0a5a68);--btn:light-dark(#0b2b33,#ffd23f);--btnt:light-dark(#fff,#0b2b33);--shelf:light-dark(#fff,#7fd3df)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Chiron GoRound TC","Noto Sans TC","PingFang TC",sans-serif;font-weight:800;line-height:1.15;margin:0}
+a{color:inherit}.wrap{max-width:1240px;margin:auto;padding-inline:max(5vw,16px)}
+:focus-visible{outline:3px solid #ff6b57;outline-offset:3px;border-radius:8px}
+svg.i{display:block;width:100%;overflow:visible}svg.i *{transform-box:fill-box;transform-origin:center}svg.i [transform]{transform-box:view-box;transform-origin:0 0}
+.wag,.wag2{transform-origin:50% 100%!important}.dr{stroke-dasharray:1;stroke-dashoffset:0}
+@keyframes hop{50%{transform:translateY(-7px)}}@keyframes wag{25%{transform:rotate(-12deg)}75%{transform:rotate(12deg)}}
+@keyframes spin{to{transform:rotate(360deg)}}@keyframes slide{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+@keyframes pop{50%{transform:scale(1.22)}}@keyframes drop{0%{transform:translateY(-16px);opacity:0}45%,100%{transform:none;opacity:1}}
+@keyframes dr{0%{stroke-dashoffset:1}70%,100%{stroke-dashoffset:0}}@keyframes blink{50%{opacity:.15}}
+@keyframes grow{0%{transform:scaleY(.2)}60%,100%{transform:none}}@keyframes flip{50%{transform:scaleX(-1)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+:is(.card:hover,.card:focus-within,.on,.toy:hover,.toy:focus-visible){
+ .hop{animation:hop .7s ease-in-out infinite}.wag{animation:wag .8s ease-in-out infinite}.wag2{animation:wag .8s ease-in-out .15s infinite}
+ .spin{animation:spin 2.2s linear infinite}.slide{animation:slide 1.1s ease-in-out infinite}.pop{animation:pop .8s ease-in-out infinite}
+ .drop{animation:drop 1.2s ease-out infinite both}.dr{animation:dr 1.5s ease-in-out infinite}.blink{animation:blink .8s ease-in-out infinite}
+ .grow{transform-origin:50% 100%;animation:grow 1.2s ease-out infinite both}.flip{animation:flip 1.6s ease-in-out infinite}
+ .d1{animation-delay:.15s}.d2{animation-delay:.3s}}
+</style></head><body>
+
+<style>
+.hero{background:var(--cy)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(24px,4vw,64px);align-items:center;padding-block:clamp(32px,5vw,72px)}
+h1{font-size:clamp(38px,5vw,60px)}
+.hero p{margin:16px 0 24px;font-size:17px;max-width:28em}
+.gh{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:24px;background:var(--btn);color:var(--btnt);font-weight:700;text-decoration:none}
+.shelf{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));row-gap:clamp(12px,2vw,26px)}
+.toy{display:block;padding:0 9%;border-bottom:clamp(5px,.8vw,9px) solid var(--shelf);cursor:pointer;transition:transform .2s}
+.toy svg{transition:transform .25s}.toy:hover svg{transform:translateY(-8%) scale(1.12)}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header class="hero"><div class="wrap">
+<div><h1>Cyan 的<span style="white-space:nowrap">專案櫃</span></h1><p>我放在 GitHub 上的公開專案：AI 工具、自動化、學習筆記，還有替旅行做的小網站。點圖示就會帶你到那個專案。</p><a class="gh" href="https://github.com/cyanlee1147" target="_blank" rel="noopener">前往我的 GitHub</a></div>
+<nav class="shelf" id="shelf" aria-label="所有專案圖示"></nav>
+</div></header>
+
+<style>
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding-top:28px}
+.bar button{font:inherit;font-weight:500;min-height:44px;padding:0 16px;border-radius:22px;border:1.5px solid var(--line);background:none;color:var(--ink);cursor:pointer}
+.bar button:hover{border-color:var(--ink)}.bar button[aria-pressed=true]{background:var(--btn);color:var(--btnt);border-color:var(--btn)}
+.bar input{font:inherit;flex:1 1 200px;max-width:320px;min-height:44px;margin-left:auto;padding:0 18px;border-radius:22px;border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
+@media(max-width:700px){.bar input{max-width:none;margin:0;flex-basis:100%}}
+section{padding-top:clamp(32px,4vw,52px)}
+h2{font-size:clamp(25px,3vw,32px)}section>p{margin:6px 0 20px;color:var(--soft)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,232px),1fr));gap:18px}
+.card{position:relative;display:flex;flex-direction:column;border-radius:20px;background:var(--card);border:1.5px solid var(--line);overflow:hidden;transition:transform .2s,border-color .2s;scroll-margin-top:24px}
+.card:hover{transform:translateY(-5px);border-color:var(--ink)}.card.hit{border-color:#ff6b57;box-shadow:0 0 0 3px #ff6b57}
+.pic{display:grid;place-items:center;height:142px;background:var(--t)}.pic svg{width:98px}
+.txt{padding:16px 18px 18px;display:flex;flex-direction:column;flex:1}h3{font-size:20px}
+.repo{font-size:13px;color:var(--soft);overflow-wrap:anywhere}.txt p{margin:8px 0 14px;font-size:15px}
+.ver{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px;position:relative;z-index:2}
+.ver button{font:inherit;font-size:14px;min-height:44px;padding:0 13px;border-radius:12px;border:1.5px solid var(--line);background:none;color:var(--ink);cursor:pointer}.ver button[aria-pressed=true]{border-color:var(--ink);font-weight:700}
+.go{display:flex;gap:8px;margin-top:auto}.go a{flex:1;display:grid;place-items:center;min-height:44px;border-radius:12px;border:1.5px solid var(--btn);font-size:15px;font-weight:700;text-decoration:none}
+.go .live{background:var(--btn);color:var(--btnt)}.go a:first-child::after{content:"";position:absolute;inset:0;z-index:1}.go .code{position:relative;z-index:2}.go .code:first-child{position:static}
+.go .code:hover{background:var(--cy)}[hidden]{display:none!important}
+#none{padding:48px 0;color:var(--soft)}
+footer{margin-top:clamp(40px,6vw,80px);background:var(--cy)}footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;padding-block:28px}footer a{font-weight:700;padding-block:10px}footer span{padding-block:10px}
+</style>
+<main class="wrap"><div class="bar" id="bar"></div><div id="list"></div><p id="none" hidden>找不到符合的專案，換個關鍵字試試。</p></main>
+<footer><div class="wrap"><span>Cyan 的專案櫃</span><a href="https://github.com/cyanlee1147" target="_blank" rel="noopener">github.com/cyanlee1147</a></div></footer>
+
+<script>{
+// 新增專案：在 P 加一列 [分類, repo 名稱, 標題, 說明, 圖示, 選項]
+// 選項 live:0 = 沒有公開網頁；path = 網頁不在首頁時的檔名；v = 同一專案的其他版本 [[名稱, repo], ...]
+const U='https://github.com/cyanlee1147/',W='https://cyanlee1147.github.io/';
+const C={
+ ai:['AI 與自動化','把重複的工作交給程式，或讓 AI 幫一把。','#ffd9d2'],
+ lang:['語言學習','托福、發音和德文，每天練一點。','#ffe9a8'],
+ data:['數據與課程筆記','機器學習、金融科技與 Excel 的互動教材。','#cfe0ff'],
+ trip:['旅行','出發前查的資料，整理成可以直接用的網頁。','#c9f0dc'],
+ tool:['實用小工具','打開瀏覽器就能用，不必安裝。','#c4f0f6'],
+ me:['個人網站與職涯','關於我，以及我怎麼想下一步。','#eadcfa']};
+const k='#0b2b33',w='#fff',c='#0a7d95',y='#ffc42e',r='#ff6b57',g='#2fa574',p='#ffb3bd',b='#3a6ff0',v='#8a63d2';
+const R=(x,Y,a,h,f,q=0,z='')=>`<rect x="${x}" y="${Y}" width="${a}" height="${h}" rx="${q}" fill="${f}" ${z}/>`,O=(x,Y,a,f,z='')=>`<circle cx="${x}" cy="${Y}" r="${a}" fill="${f}" ${z}/>`,D=(d,f,z='')=>`<path d="${d}" fill="${f}" ${z}/>`,L=(d,s,a=3,z='')=>`<path d="${d}" fill="none" stroke="${s}" stroke-width="${a}" stroke-linecap="round" stroke-linejoin="round" ${z}/>`,G=(n,s)=>`<g class="${n}">${s}</g>`,T=(x,Y,s,t,f,z='')=>`<text x="${x}" y="${Y}" font-size="${s}" font-weight="800" text-anchor="middle" fill="${f}" font-family="Arial,sans-serif" ${z}>${t}</text>`;
+const I={
+rabbit:G('wag',`<ellipse cx="23" cy="17" rx="6" ry="15" fill="${w}"/><ellipse cx="23" cy="18" rx="2.6" ry="10" fill="${p}"/>`)+G('wag2',`<ellipse cx="41" cy="17" rx="6" ry="15" fill="${w}"/><ellipse cx="41" cy="18" rx="2.6" ry="10" fill="${p}"/>`)+`<ellipse cx="32" cy="45" rx="22" ry="19" fill="${w}"/>`+O(24,42,3,k)+O(40,42,3,k)+O(18,50,3.5,p)+O(46,50,3.5,p)+D('M29 47h6l-3 4z',r)+L('M32 51v3m-4 2q4 0 4-3q0 3 4 3',k,2),
+book:D('M32 16Q20 8 5 13v40q15-5 27 3z',r)+D('M32 16Q44 8 59 13v40q-15-5-27 3z','#e0503d')+D('M32 18Q21 11 9 15v32q12-3 23 4z',w)+D('M32 18Q43 11 55 15v32q-12-3-23 4z','#eef6f7')+L('M14 24q7-1 13 2M14 32q7-1 13 2',c,2.5)+G('pop',D('M44 20l3 7 7 3-7 3-3 7-3-7-7-3 7-3z',y)),
+news:R(8,10,42,46,w,4)+D('M50 22h7v28a6 6 0 0 1-7 6z','#b9d4d9')+R(14,16,30,8,k,2)+R(14,29,14,13,c,2,'class="pop"')+L('M33 31h11M33 37h11M14 48h30',k,2.5,'pathLength="1" class="dr"')+O(52,12,7,r,'class="blink"'),
+mail:G('hop',R(5,18,54,38,w,5)+D('M5 22l27 20 27-20v-1a4 4 0 0 0-4-3H9a4 4 0 0 0-4 3z','#dff1f4')+L('M6 21l26 20 26-20',k,3))+O(51,16,10,r,'class="pop"')+L('M47 16l3 3 5-6',w,2.8),
+broom:G('wag',R(38,3,5,32,'#b9783d',2,'transform="rotate(24 40 19)"')+D('M22 32l18 8-6 20q-14-1-22-8z',y)+D('M23 29l19 8-2 6-19-9z',r)+L('M20 45l-4 7M27 48l-3 8',k,2))+G('slide',O(48,56,3,k)+O(56,52,2.4,k)+O(55,59,2,k)),
+clip:R(11,9,42,51,'#b9783d',5)+R(16,16,32,39,w,2)+R(23,4,18,11,k,4)+L('M21 26l3 3 5-6',g,3,'pathLength="1" class="dr"')+L('M21 37l3 3 5-6',g,3,'pathLength="1" class="dr d1"')+L('M21 48l3 3 5-6',g,3,'pathLength="1" class="dr d2"')+L('M34 27h9M34 38h9M34 49h9',k,2.5),
+watch:R(28,3,8,8,k,2)+R(47,12,8,6,k,2,'transform="rotate(42 51 15)"')+O(32,36,24,r)+O(32,36,18,w)+D('M32 36V18a18 18 0 0 1 16 10z',y)+G('spin',O(32,36,16,'none')+L('M32 36V24',k,3.5))+O(32,36,3,k),
+sprout:D('M14 38h36l-5 22H19z','#d9743f')+R(11,33,42,8,'#ee8a52',2)+G('wag',L('M32 34V16',g,4)+D('M32 22Q18 24 14 9q17-3 18 13z',g)+D('M32 18Q34 3 51 5q0 16-19 13z','#5cc894')),
+cards:G('wag2',R(20,8,32,42,b,5,'transform="rotate(12 36 29)"'))+G('wag',R(10,12,34,44,w,5)+T(27,42,24,'A',k)),
+speak:D('M8 25h11l15-13v40L19 39H8z',k)+L('M41 24q6 8 0 16',r,4,'class="blink"')+L('M48 17q11 15 0 30',r,4,'class="blink d1"'),
+de:G('hop',D('M10 8h44a5 5 0 0 1 5 5v28a5 5 0 0 1-5 5H32L19 58V46h-9a5 5 0 0 1-5-5V13a5 5 0 0 1 5-5z',w)+T(32,37,27,'ß',k))+R(43,40,18,6,k)+R(43,46,18,6,'#e2332e')+R(43,52,18,6,y),
+candle:L('M14 12v44M28 20v36M42 8v34M55 14v30',k,2.5)+R(9,24,10,20,r,2,'class="grow"')+R(23,30,10,18,g,2,'class="grow d1"')+R(37,14,10,20,g,2,'class="grow d2"')+R(50,20,10,16,r,2,'class="grow"'),
+net:L('M12 18L32 12 52 32M12 18L32 32 52 32M12 18L32 52M12 46L32 12M12 46L32 32M12 46L32 52 52 32',k,2,'pathLength="1" class="dr"')+O(12,18,7,c)+O(12,46,7,c)+O(32,12,7,y,'class="pop"')+O(32,32,7,y,'class="pop d1"')+O(32,52,7,y,'class="pop d2"')+O(52,32,8,r,'class="pop"'),
+shield:G('pop',D('M32 4l24 8v18q0 20-24 30Q8 50 8 30V12z',b)+D('M32 4l24 8v18q0 20-24 30z','#2a56c4'))+L('M20 32l9 9 16-18',w,5.5,'pathLength="1" class="dr"'),
+cell:R(6,9,52,46,w,4)+R(6,9,52,11,g,4)+R(6,16,52,4,g)+L('M23 20v35M41 20v35M6 32h52M6 43h52','#a9cdbd',2)+R(23,32,18,11,'#bdeed6',0,'class="slide"')+T(32,18,9,'fx',w),
+pivot:R(6,8,16,16,g,3)+R(26,8,32,16,'#7fd3ac',3)+R(6,28,16,30,'#7fd3ac',3)+R(26,28,32,30,w,3)+G('spin',O(42,43,13,'none')+L('M34 43a8 8 0 0 1 14-5M50 43a8 8 0 0 1-14 5',k,3)+D('M49 32v8h-8zM35 54v-8h8z',k)),
+window:R(8,8,48,48,w,3)+R(13,13,38,38,'#8fe3f0')+O(40,24,6,y,'class="hop"')+D('M13 42l11-12 9 9 6-5 12 10v7H13z',g)+G('flip',R(13,13,19,38,r,1,'opacity=".95"')+L('M17 20h11M17 27h11M17 34h11M17 41h11','#c94435',2.5))+R(4,54,56,6,k,2),
+moto:G('slide',O(15,48,9,k)+O(49,48,9,k)+O(15,48,3.5,w)+O(49,48,3.5,w)+D('M10 38q2-10 14-10h6l4 10h6l3-18h5l4 20-8 6H16z',r)+R(14,22,16,6,k,3)+L('M41 18h9',k,4)+O(50,27,3,y))+L('M2 32h5M1 39h4',k,2.5,'class="blink"'),
+bus:G('hop',R(6,12,52,38,c,7)+R(11,18,12,13,w,2)+R(26,18,12,13,w,2)+R(41,18,13,20,k,2)+R(6,38,33,4,y)+O(55,45,2.5,y))+O(18,51,6.5,k)+O(46,51,6.5,k)+O(18,51,2.4,w)+O(46,51,2.4,w),
+yen:R(4,50,56,5,k,2)+D('M9 14q23 7 46 0v7H9z','#d8402f')+R(16,20,6,30,'#d8402f')+R(42,20,6,30,'#d8402f')+R(12,27,40,5,'#d8402f')+G('flip',O(32,42,12,y)+O(32,42,9,'#ffdc7a')+T(32,48,15,'¥',k)),
+pig:O(33,10,6,y,'class="drop"')+`<ellipse cx="33" cy="39" rx="23" ry="17" fill="${p}"/>`+R(18,50,8,10,'#f08d9b',2)+R(40,50,8,10,'#f08d9b',2)+D('M17 27l-2-11 12 6z','#f08d9b')+R(6,36,9,11,'#f08d9b',4)+O(20,36,2.5,k)+R(26,23,14,3.5,k,1.7)+L('M55 36q6-1 5-7','#f08d9b',3,'class="wag"'),
+heart:G('pop',D('M32 57Q4 38 6 21 9 8 21 8q8 0 11 8 3-8 11-8 12 0 15 13 2 17-26 36z',r))+L('M8 33h13l5-9 8 18 5-9h17',w,3.5,'pathLength="1" class="dr"'),
+three:R(9,6,46,53,w,5)+R(9,6,46,9,c,4)+[[25,''],[37,'d1'],[49,'d2']].map(([Y,d],n)=>O(19,Y,5,[r,y,g][n],`class="pop ${d}"`)+L(`M29 ${Y}h18`,k,3)).join(''),
+flow:L('M32 16v8M32 42v6M44 33h8v15',k,3,'pathLength="1" class="dr"')+R(18,4,28,13,g,6.5,'class="hop"')+D('M32 22l14 11-14 11-14-11z',y,'class="pop"')+R(18,48,24,12,b,3)+R(46,48,14,12,r,3),
+palette:D('M32 8C14 8 4 20 4 33s11 24 25 24c6 0 7-4 5-8-2-5 1-8 6-8h9c7 0 11-4 11-11C60 17 48 8 32 8z','#c98c52')+O(17,31,5,r,'class="pop"')+O(26,19,5,y,'class="pop d1"')+O(41,19,5,g,'class="pop d2"')+O(50,30,4.5,b,'class="pop"')+G('wag',L('M58 4L42 44',k,4)+D('M43 40l-6 13 9-8z',r)),
+idcard:G('wag2',R(12,12,46,29,k,4,'transform="rotate(8 35 26)"'))+G('hop',R(5,20,50,33,w,4)+O(18,33,6,c)+D('M8 48q1-9 10-9t10 9z',c)+L('M34 31h14M34 38h14M34 45h8',k,2.8)),
+poster:G('wag',R(9,5,46,54,'#8fa6a0',3)+R(9,5,23,27,'#d9a59a')+R(32,5,23,27,'#dcc794')+R(9,32,23,27,'#9aa9c0'))+O(32,32,15,w)+T(33,46,34,'”',k),
+notes:R(12,6,42,52,g,5)+R(18,6,36,52,'#46bd8a',4)+R(25,15,22,12,w,2)+L('M29 21h14',k,2.5)+L('M8 16h9M8 26h9M8 36h9M8 46h9',k,3)+G('slide',L('M50 34L36 52',y,6)+D('M38 47l-5 9 8-5z',k)),
+home:D('M10 28h44v30H10z',w)+R(26,38,13,20,v,2)+R(43,34,7,8,y,1,'class="blink"')+R(14,34,7,8,y,1,'class="blink d1"')+G('hop',R(44,8,7,14,k)+D('M32 5L3 31h58z',r)),
+compass:O(32,32,28,k)+O(32,32,22,w)+L('M32 13v3M32 48v3M13 32h3M48 32h3',k,3)+G('spin',O(32,32,17,'none')+D('M32 15l6 17H26z',r)+D('M32 49l6-17H26z','#9db9bf'))+O(32,32,3,k),
+sign:R(29,6,6,54,'#a86b36',2)+R(20,57,24,4,k,2)+G('slide',D('M12 10h34l10 8-10 8H12z',y))+G('slide d1',D('M52 30H20l-10 7 10 7h32z',c))+G('hop',O(32,5,4,r))};
+const P=[
+['ai','Lobit','樂兔 Lobit','養兔人的照護網站：兔寶紀錄與提醒、健康相機，還有 AI 兔兔小幫手。','rabbit'],
+['ai','book-guide','讀書導覽生成器','輸入書名和作者，Gemini 會整理大綱與重點，做成 IG 貼文圖。','book'],
+['ai','ainews','2026 AI 大事記','中英對照的 AI 里程碑卡片，可用 Gemini 搜尋更新。','news'],
+['ai','gmail-auto-processor','Gmail 自動處理','用 Apps Script 依規則轉寄、貼標籤、封存信件。','mail',{live:0}],
+['ai','ExcelVBA-quit','業務員資料清理巨集','Excel VBA 一鍵清理、標色並去除重複的保單匯出檔。公開網頁是使用說明。','broom'],
+['ai','work-inventory','員工工作盤點系統','記錄每日工作、分析時間分布、匯出 Excel，資料存進 Notion。','clip',{live:0}],
+['ai','flowlog-demo','FlowLog 展示版','工作紀錄工具的免登入版，資料只留在自己的瀏覽器。','watch',{live:0}],
+['lang','toefl-hub','TOEFL 知識花園','可安裝到手機的托福練習庫，收集每天的單字與練習頁。','sprout'],
+['lang','TOEFL-260626.2','TOEFL 單字熟讀','瀏覽、閃卡、測驗三種模式。發音版可以聽單字和例句。','cards',{v:[['發音版','TOEFL-260626.2'],['第一版','TOEFL-260626']]}],
+['lang','english-pronounce','英文發音練習室','貼上英文就能逐句播放，音量、音高和速度都能調。','speak'],
+['lang','german','德文學習','從字母、單字到日常會話，最後用測驗複習。','de'],
+['data','FinTech-Learn','FinTech-Learn','AI in FinTech 課程的每週重點與回測練習。','candle'],
+['data','ml-notes','機器學習筆記','一堂一堂累積的課程筆記、公式與小練習。','net'],
+['data','insurance','保險證照 × 機器學習','用四科考試成績建立通過率預測模型的完整指南。','shield'],
+['data','learn_excel','Excel 函式互動學習','VLOOKUP 等查找函式的語法、範例、模擬器與測驗。','cell'],
+['data','learn_excel2','Excel 樞紐分析','用互動建立器弄懂樞紐分析表的四大區域。','pivot'],
+['trip','travel-guide','推窗旅行','15 個亞洲旅遊地的指南：每月穿搭、即時天氣、小吃與景點。','window'],
+['trip','hakkatrip2606','龍潭中壢兩日遊','騎機車沿台 3 線南下的行程，時間地點都能直接改。','moto'],
+['trip','taichung-trip_2026.05','台中兩天一夜','家族旅遊行程表，點地名就開地圖，也能線上編輯。','bus'],
+['trip','2026-python-japan','日本旅遊金融小幫手','用 Python 和 Streamlit 做的日幣匯率換算與走勢圖。','yen',{live:0}],
+['tool','retirement-calculator','退休存摺','用台灣的勞保、勞退假設，算出退休需要多少錢。','pig',{path:'retirement-calculator.html'}],
+['tool','3todo','每日三件事','一天只寫三件最重要的事，可存成圖檔。有三種外觀。','three',{v:[['原版','3todo'],['藍色','blue3todo'],['深色','dark3todo']]}],
+['tool','draw.cf','流圖','為手機觸控設計的流程圖練習板，點一下就能連線。','flow'],
+['tool','painter','畫圖工具','瀏覽器裡的小畫家，有水彩筆、噴漆和油漆桶。','palette'],
+['tool','businesscard','名片生成器','填好資料、選一種風格，就能下載高解析度名片。','idcard'],
+['tool','Newsentence','莫蘭迪金句海報','輸入一句話，從八種莫蘭迪色挑一個，下載成海報。','poster'],
+['tool','bmi-calculator','BMI 計算器','算出 BMI 與理想體重範圍，並產生健康計畫。','heart'],
+['me','C-Y-Notes-Astro','C.Y.Notes','用 Astro 做的部落格，寫日記方法、生活紀錄和數位模板。','notes'],
+['me','2026-html','Cyan 的個人網站','自我介紹、技能與早期作品。','home'],
+['me','nowSA.26','SA 轉職行動指南','從行政走向系統分析師的時間線與準備清單。','compass'],
+['me','PM-SA-BA.2026','PM、SA、BA 比較','三種職位的工作內容與發展方向對照。','sign']];
+const $=i=>document.getElementById(i),svg=n=>`<svg class="i" viewBox="0 0 64 64" aria-hidden="true">${I[n]}</svg>`;
+const web=(q,o)=>W+q+'/'+(o.path||'');
+$('shelf').innerHTML=P.map((q,n)=>`<a class="toy" href="#p${n}" data-n="${n}" title="${q[2]}" aria-label="${q[2]}">${svg(q[4])}</a>`).join('')+'<span class="toy" aria-hidden="true" style="cursor:default"></span>';
+const n1=a=>P.filter(q=>!a||q[0]===a).length;
+$('bar').innerHTML=[['','全部'],...Object.entries(C).map(([i,q])=>[i,q[0]])].map(([i,t])=>`<button type="button" data-c="${i}" aria-pressed="${!i}">${t} ${n1(i)}</button>`).join('')+'<input id="q" type="search" placeholder="搜尋專案" aria-label="搜尋專案">';
+$('list').innerHTML=Object.entries(C).map(([i,[t,s,col]])=>`<section data-c="${i}" style="--t:${col}"><h2>${t}</h2><p>${s}</p><div class="grid">`+P.map((q,n)=>{if(q[0]!==i)return'';const o=q[5]||{};
+return `<article class="card" id="p${n}"><div class="pic">${svg(q[4])}</div><div class="txt"><h3>${q[2]}</h3><span class="repo">${q[1]}</span><p>${q[3]}</p>${o.v?`<div class="ver">${o.v.map(([a,e],m)=>`<button type="button" data-r="${e}" aria-pressed="${!m}">${a}</button>`).join('')}</div>`:''}<div class="go">${o.live===0?'':`<a class="live" href="${web(q[1],o)}" target="_blank" rel="noopener" aria-label="開啟 ${q[2]} 網頁">開啟網頁</a>`}<a class="code" href="${U+q[1]}" target="_blank" rel="noopener" aria-label="${q[2]} 的 GitHub">${o.live===0?'看 GitHub 原始碼':'GitHub'}</a></div></div></article>`}).join('')+'</div></section>').join('');
+let cat='';
+const show=()=>{const t=$('q').value.trim().toLowerCase();let any=0;
+ document.querySelectorAll('section').forEach(s=>{let m=0;s.querySelectorAll('.card').forEach(e=>{const q=P[+e.id.slice(1)],ok=(!cat||q[0]===cat)&&(!t||(q.slice(1,4).join(' ')+C[q[0]][0]+JSON.stringify(q[5]?.v||'')).toLowerCase().includes(t));e.hidden=!ok;m+=ok});s.hidden=!m;any+=m});$('none').hidden=!!any};
+const pick=i=>{cat=i;document.querySelectorAll('.bar button').forEach(e=>e.setAttribute('aria-pressed',e.dataset.c===i));show()};
+$('bar').addEventListener('click',e=>{const x=e.target.closest('button');if(x)pick(x.dataset.c)});
+$('q').addEventListener('input',show);
+$('shelf').addEventListener('click',e=>{const x=e.target.closest('a');if(!x)return;e.preventDefault();$('q').value='';pick('');const t=$('p'+x.dataset.n);
+ t.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'center'});t.querySelector('a').focus({preventScroll:true});t.classList.add('hit','on');setTimeout(()=>t.classList.remove('hit','on'),2600)});
+$('list').addEventListener('click',e=>{const x=e.target.closest('.ver button');if(!x)return;const a=x.closest('.card');a.querySelectorAll('.ver button').forEach(z=>z.setAttribute('aria-pressed',z===x));a.querySelector('.live').href=W+x.dataset.r+'/';a.querySelector('.code').href=U+x.dataset.r;a.querySelector('.repo').textContent=x.dataset.r});
+// 手機沒有滑鼠：卡片滑到畫面中間時動一下
+if(matchMedia('(hover:none)').matches){const seen=new IntersectionObserver(l=>l.forEach(e=>e.target.classList.toggle('on',e.isIntersecting)),{rootMargin:'-35% 0px -35% 0px'});document.querySelectorAll('.card').forEach(e=>seen.observe(e))}
+}</script></body></html>
