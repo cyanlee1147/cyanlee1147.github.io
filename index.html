@@ -80,7 +80,7 @@ const C={
  data:['數據與課程筆記','機器學習、金融科技與 Excel 的互動教材。','#cfe0ff'],
  trip:['旅行','出發前查的資料，整理成可以直接用的網頁。','#c9f0dc'],
  tool:['實用小工具','打開瀏覽器就能用，不必安裝。','#c4f0f6'],
- me:['個人網站與職涯','關於我，以及我怎麼想下一步。','#eadcfa']};
+ me:['個人網站','自我介紹、文章與生活紀錄。','#eadcfa']};
 const k='#0b2b33',w='#fff',c='#0a7d95',y='#ffc42e',r='#ff6b57',g='#2fa574',p='#ffb3bd',b='#3a6ff0',v='#8a63d2';
 const R=(x,Y,a,h,f,q=0,z='')=>`<rect x="${x}" y="${Y}" width="${a}" height="${h}" rx="${q}" fill="${f}" ${z}/>`,O=(x,Y,a,f,z='')=>`<circle cx="${x}" cy="${Y}" r="${a}" fill="${f}" ${z}/>`,D=(d,f,z='')=>`<path d="${d}" fill="${f}" ${z}/>`,L=(d,s,a=3,z='')=>`<path d="${d}" fill="none" stroke="${s}" stroke-width="${a}" stroke-linecap="round" stroke-linejoin="round" ${z}/>`,G=(n,s)=>`<g class="${n}">${s}</g>`,T=(x,Y,s,t,f,z='')=>`<text x="${x}" y="${Y}" font-size="${s}" font-weight="800" text-anchor="middle" fill="${f}" font-family="Arial,sans-serif" ${z}>${t}</text>`;
 const I={
@@ -112,9 +112,7 @@ palette:D('M32 8C14 8 4 20 4 33s11 24 25 24c6 0 7-4 5-8-2-5 1-8 6-8h9c7 0 11-4 1
 idcard:G('wag2',R(12,12,46,29,k,4,'transform="rotate(8 35 26)"'))+G('hop',R(5,20,50,33,w,4)+O(18,33,6,c)+D('M8 48q1-9 10-9t10 9z',c)+L('M34 31h14M34 38h14M34 45h8',k,2.8)),
 poster:G('wag',R(9,5,46,54,'#8fa6a0',3)+R(9,5,23,27,'#d9a59a')+R(32,5,23,27,'#dcc794')+R(9,32,23,27,'#9aa9c0'))+O(32,32,15,w)+T(33,46,34,'”',k),
 notes:R(12,6,42,52,g,5)+R(18,6,36,52,'#46bd8a',4)+R(25,15,22,12,w,2)+L('M29 21h14',k,2.5)+L('M8 16h9M8 26h9M8 36h9M8 46h9',k,3)+G('slide',L('M50 34L36 52',y,6)+D('M38 47l-5 9 8-5z',k)),
-home:D('M10 28h44v30H10z',w)+R(26,38,13,20,v,2)+R(43,34,7,8,y,1,'class="blink"')+R(14,34,7,8,y,1,'class="blink d1"')+G('hop',R(44,8,7,14,k)+D('M32 5L3 31h58z',r)),
-compass:O(32,32,28,k)+O(32,32,22,w)+L('M32 13v3M32 48v3M13 32h3M48 32h3',k,3)+G('spin',O(32,32,17,'none')+D('M32 15l6 17H26z',r)+D('M32 49l6-17H26z','#9db9bf'))+O(32,32,3,k),
-sign:R(29,6,6,54,'#a86b36',2)+R(20,57,24,4,k,2)+G('slide',D('M12 10h34l10 8-10 8H12z',y))+G('slide d1',D('M52 30H20l-10 7 10 7h32z',c))+G('hop',O(32,5,4,r))};
+home:D('M10 28h44v30H10z',w)+R(26,38,13,20,v,2)+R(43,34,7,8,y,1,'class="blink"')+R(14,34,7,8,y,1,'class="blink d1"')+G('hop',R(44,8,7,14,k)+D('M32 5L3 31h58z',r))};
 const P=[
 ['ai','Lobit','樂兔 Lobit','養兔人的照護網站：兔寶紀錄與提醒、健康相機，還有 AI 兔兔小幫手。','rabbit'],
 ['ai','book-guide','讀書導覽生成器','輸入書名和作者，Gemini 會整理大綱與重點，做成 IG 貼文圖。','book'],
@@ -144,12 +142,10 @@ const P=[
 ['tool','Newsentence','莫蘭迪金句海報','輸入一句話，從八種莫蘭迪色挑一個，下載成海報。','poster'],
 ['tool','bmi-calculator','BMI 計算器','算出 BMI 與理想體重範圍，並產生健康計畫。','heart'],
 ['me','C-Y-Notes-Astro','C.Y.Notes','用 Astro 做的部落格，寫日記方法、生活紀錄和數位模板。','notes'],
-['me','2026-html','Cyan 的個人網站','自我介紹、技能與早期作品。','home'],
-['me','nowSA.26','SA 轉職行動指南','從行政走向系統分析師的時間線與準備清單。','compass'],
-['me','PM-SA-BA.2026','PM、SA、BA 比較','三種職位的工作內容與發展方向對照。','sign']];
+['me','2026-html','Cyan 的個人網站','自我介紹、技能與早期作品。','home']];
 const $=i=>document.getElementById(i),svg=n=>`<svg class="i" viewBox="0 0 64 64" aria-hidden="true">${I[n]}</svg>`;
 const web=(q,o)=>W+q+'/'+(o.path||'');
-$('shelf').innerHTML=P.map((q,n)=>`<a class="toy" href="#p${n}" data-n="${n}" title="${q[2]}" aria-label="${q[2]}">${svg(q[4])}</a>`).join('')+'<span class="toy" aria-hidden="true" style="cursor:default"></span>';
+$('shelf').innerHTML=P.map((q,n)=>`<a class="toy" href="#p${n}" data-n="${n}" title="${q[2]}" aria-label="${q[2]}">${svg(q[4])}</a>`).join('')+'<span class="toy" aria-hidden="true" style="cursor:default"></span>'.repeat((8-P.length%8)%8);
 const n1=a=>P.filter(q=>!a||q[0]===a).length;
 $('bar').innerHTML=[['','全部'],...Object.entries(C).map(([i,q])=>[i,q[0]])].map(([i,t])=>`<button type="button" data-c="${i}" aria-pressed="${!i}">${t} ${n1(i)}</button>`).join('')+'<input id="q" type="search" placeholder="搜尋專案" aria-label="搜尋專案">';
 $('list').innerHTML=Object.entries(C).map(([i,[t,s,col]])=>`<section data-c="${i}" style="--t:${col}"><h2>${t}</h2><p>${s}</p><div class="grid">`+P.map((q,n)=>{if(q[0]!==i)return'';const o=q[5]||{};
