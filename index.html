@@ -120,6 +120,7 @@ poster:G('wag',R(9,5,46,54,'#8fa6a0',3)+R(9,5,23,27,'#d9a59a')+R(32,5,23,27,'#dc
 notes:R(12,6,42,52,g,5)+R(18,6,36,52,'#46bd8a',4)+R(25,15,22,12,w,2)+L('M29 21h14',k,2.5)+L('M8 16h9M8 26h9M8 36h9M8 46h9',k,3)+G('slide',L('M50 34L36 52',y,6)+D('M38 47l-5 9 8-5z',k)),
 scroll:G('hop',R(13,9,38,46,w)+R(17,15,30,34,'#ffdc9a')+O(38,24,4.5,r,'class="pop"')+D('M17 49V40l9-13 9 13 4-5 8 9v5z',c)+D('M17 49v-4q8-4 15 0t15-1v5z',g)+R(7,5,50,7,'#b9783d',3.5)+R(7,52,50,7,'#b9783d',3.5)),
 mic:L('M29 45v12M19 58h20',k,4)+G('wag',R(18,8,22,36,w,11)+L('M22 17h14M22 23h14M22 35h14',k,2.6)+R(16,26,26,5,r,2))+G('hop',L('M52 34V16l7 3',y,3.5)+O(49,35,4.5,y))+L('M10 20q-5 7 0 14',r,3.5,'class="blink"'),
+cabinet:R(6,6,52,50,g,3)+[[10,10],[26,10],[42,10],[10,26],[42,26],[10,42],[26,42],[42,42]].map(([x,Y])=>R(x,Y,12,12,'#1f7a55',1.5)+R(x+2,Y+2,8,4,w)+O(x+6,Y+9,1.5,y)).join('')+G('hop',R(23,24,18,18,'#46bd8a',2)+R(26,27,12,6,w)+O(32,38,2.2,y))+R(10,56,8,4,k)+R(46,56,8,4,k),
 home:D('M10 28h44v30H10z',w)+R(26,38,13,20,v,2)+R(43,34,7,8,y,1,'class="blink"')+R(14,34,7,8,y,1,'class="blink d1"')+G('hop',R(44,8,7,14,k)+D('M32 5L3 31h58z',r))};
 const P=[
 ['ai','Lobit','樂兔 Lobit','養兔人的照護網站：兔寶紀錄與提醒、健康相機，還有 AI 兔兔小幫手。','rabbit'],
@@ -143,6 +144,7 @@ const P=[
 ['trip','taichung-trip_2026.05','台中兩天一夜','家族旅遊行程表，點地名就開地圖，也能線上編輯。','bus'],
 ['trip','2026-python-japan','日本旅遊金融小幫手','用 Python 和 Streamlit 做的日幣匯率換算與走勢圖。','yen',{live:0}],
 ['cul','chinese-knowledge','中國知識寶庫','642 篇詩詞、佛經、中藥食譜與節氣典故，分類瀏覽，也能全站搜尋。','scroll'],
+['cul','tcm-cabinet','百子櫃中醫書房','60 味藥材、42 種食材和 32 道料理，還有黃帝內經、大醫精誠的原文與解析。','cabinet',{src:'cyanlee1147.github.io/tree/main/tcm-cabinet'}],
 ['tool','retirement-calculator','退休存摺','用台灣的勞保、勞退假設，算出退休需要多少錢。','pig',{path:'retirement-calculator.html'}],
 ['tool','karaoke','自己唱','K 歌錄音室：選歌看字幕唱，唱完存成 MP3 和有字幕的 MP4。手機也能用。','mic'],
 ['tool','3todo','每日三件事','一天只寫三件最重要的事，可存成圖檔。有三種外觀。','three',{v:[['原版','3todo'],['藍色','blue3todo'],['深色','dark3todo']]}],
@@ -159,7 +161,7 @@ $('shelf').innerHTML=P.map((q,n)=>`<a class="toy" href="#p${n}" data-n="${n}" ti
 const n1=a=>P.filter(q=>!a||q[0]===a).length;
 $('bar').innerHTML=[['','全部'],...Object.entries(C).map(([i,q])=>[i,q[0]])].map(([i,t])=>`<button type="button" data-c="${i}" aria-pressed="${!i}">${t} ${n1(i)}</button>`).join('')+'<input id="q" type="search" placeholder="搜尋專案" aria-label="搜尋專案">';
 $('list').innerHTML=Object.entries(C).map(([i,[t,s,col]])=>`<section data-c="${i}" style="--t:${col}"><h2>${t}</h2><p>${s}</p><div class="grid">`+P.map((q,n)=>{if(q[0]!==i)return'';const o=q[5]||{};
-return `<article class="card" id="p${n}"><div class="pic">${svg(q[4])}</div><div class="txt"><h3>${q[2]}</h3><span class="repo">${q[1]}</span><p>${q[3]}</p>${o.v?`<div class="ver">${o.v.map(([a,e],m)=>`<button type="button" data-r="${e}" aria-pressed="${!m}">${a}</button>`).join('')}</div>`:''}<div class="go">${o.live===0?'':`<a class="live" href="${web(q[1],o)}" target="_blank" rel="noopener" aria-label="開啟 ${q[2]} 網頁">開啟網頁</a>`}<a class="code" href="${U+q[1]}" target="_blank" rel="noopener" aria-label="${q[2]} 的 GitHub">${o.live===0?'看 GitHub 原始碼':'GitHub'}</a></div></div></article>`}).join('')+'</div></section>').join('');
+return `<article class="card" id="p${n}"><div class="pic">${svg(q[4])}</div><div class="txt"><h3>${q[2]}</h3><span class="repo">${q[1]}</span><p>${q[3]}</p>${o.v?`<div class="ver">${o.v.map(([a,e],m)=>`<button type="button" data-r="${e}" aria-pressed="${!m}">${a}</button>`).join('')}</div>`:''}<div class="go">${o.live===0?'':`<a class="live" href="${web(q[1],o)}" target="_blank" rel="noopener" aria-label="開啟 ${q[2]} 網頁">開啟網頁</a>`}<a class="code" href="${U+(o.src||q[1])}" target="_blank" rel="noopener" aria-label="${q[2]} 的 GitHub">${o.live===0?'看 GitHub 原始碼':'GitHub'}</a></div></div></article>`}).join('')+'</div></section>').join('');
 let cat='';
 const show=()=>{const t=$('q').value.trim().toLowerCase();let any=0;
  document.querySelectorAll('section').forEach(s=>{let m=0;s.querySelectorAll('.card').forEach(e=>{const q=P[+e.id.slice(1)],ok=(!cat||q[0]===cat)&&(!t||(q.slice(1,4).join(' ')+C[q[0]][0]+JSON.stringify(q[5]?.v||'')).toLowerCase().includes(t));e.hidden=!ok;m+=ok});s.hidden=!m;any+=m});$('none').hidden=!!any};
