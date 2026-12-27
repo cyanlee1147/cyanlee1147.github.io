@@ -2,8 +2,8 @@
 <html lang="zh-Hant-TW"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Cyan 的專案櫃</title>
-<meta name="claude:search" content="A portfolio page for Cyan's public GitHub projects, sorted into six categories. Each card has a hand-drawn icon that moves on hover, a link to the live web page and a link to the GitHub repository. Visitors filter by category or search. Bright cyan hero with a toy shelf of all the icons. Also: project gallery, link hub, 作品集.">
-<meta name="description" content="Cyan 在 GitHub 上的公開專案：AI 與自動化、語言學習、數據筆記、旅行、小工具與個人網站。">
+<meta name="claude:search" content="A portfolio page for Cyan's public GitHub projects, sorted into seven categories. Each card has a hand-drawn icon that moves on hover, a link to the live web page and a link to the GitHub repository. Visitors filter by category or search. Bright cyan hero with a toy shelf of all the icons. Also: project gallery, link hub, 作品集.">
+<meta name="description" content="Cyan 在 GitHub 上的公開專案：AI 與自動化、語言學習、數據筆記、旅行、文化知識、小工具與個人網站。">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="icon" href="/icons/favicon.svg" type="image/svg+xml"><link rel="icon" href="/icons/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="專案櫃">
@@ -84,6 +84,7 @@ const C={
  lang:['語言學習','托福、發音和德文，每天練一點。','#ffe9a8'],
  data:['數據與課程筆記','機器學習、金融科技與 Excel 的互動教材。','#cfe0ff'],
  trip:['旅行','出發前查的資料，整理成可以直接用的網頁。','#c9f0dc'],
+ cul:['文化知識','詩詞、經典、本草與節氣，隨時翻一篇。','#ffd9ae'],
  tool:['實用小工具','打開瀏覽器就能用，不必安裝。','#c4f0f6'],
  me:['個人網站','自我介紹、文章與生活紀錄。','#eadcfa']};
 const k='#0b2b33',w='#fff',c='#0a7d95',y='#ffc42e',r='#ff6b57',g='#2fa574',p='#ffb3bd',b='#3a6ff0',v='#8a63d2';
@@ -117,6 +118,7 @@ palette:D('M32 8C14 8 4 20 4 33s11 24 25 24c6 0 7-4 5-8-2-5 1-8 6-8h9c7 0 11-4 1
 idcard:G('wag2',R(12,12,46,29,k,4,'transform="rotate(8 35 26)"'))+G('hop',R(5,20,50,33,w,4)+O(18,33,6,c)+D('M8 48q1-9 10-9t10 9z',c)+L('M34 31h14M34 38h14M34 45h8',k,2.8)),
 poster:G('wag',R(9,5,46,54,'#8fa6a0',3)+R(9,5,23,27,'#d9a59a')+R(32,5,23,27,'#dcc794')+R(9,32,23,27,'#9aa9c0'))+O(32,32,15,w)+T(33,46,34,'”',k),
 notes:R(12,6,42,52,g,5)+R(18,6,36,52,'#46bd8a',4)+R(25,15,22,12,w,2)+L('M29 21h14',k,2.5)+L('M8 16h9M8 26h9M8 36h9M8 46h9',k,3)+G('slide',L('M50 34L36 52',y,6)+D('M38 47l-5 9 8-5z',k)),
+scroll:G('hop',R(13,9,38,46,w)+R(17,15,30,34,'#ffdc9a')+O(38,24,4.5,r,'class="pop"')+D('M17 49V40l9-13 9 13 4-5 8 9v5z',c)+D('M17 49v-4q8-4 15 0t15-1v5z',g)+R(7,5,50,7,'#b9783d',3.5)+R(7,52,50,7,'#b9783d',3.5)),
 home:D('M10 28h44v30H10z',w)+R(26,38,13,20,v,2)+R(43,34,7,8,y,1,'class="blink"')+R(14,34,7,8,y,1,'class="blink d1"')+G('hop',R(44,8,7,14,k)+D('M32 5L3 31h58z',r))};
 const P=[
 ['ai','Lobit','樂兔 Lobit','養兔人的照護網站：兔寶紀錄與提醒、健康相機，還有 AI 兔兔小幫手。','rabbit'],
@@ -139,6 +141,7 @@ const P=[
 ['trip','hakkatrip2606','龍潭中壢兩日遊','騎機車沿台 3 線南下的行程，時間地點都能直接改。','moto'],
 ['trip','taichung-trip_2026.05','台中兩天一夜','家族旅遊行程表，點地名就開地圖，也能線上編輯。','bus'],
 ['trip','2026-python-japan','日本旅遊金融小幫手','用 Python 和 Streamlit 做的日幣匯率換算與走勢圖。','yen',{live:0}],
+['cul','chinese-knowledge','中國知識寶庫','642 篇詩詞、佛經、中藥食譜與節氣典故，分類瀏覽，也能全站搜尋。','scroll'],
 ['tool','retirement-calculator','退休存摺','用台灣的勞保、勞退假設，算出退休需要多少錢。','pig',{path:'retirement-calculator.html'}],
 ['tool','3todo','每日三件事','一天只寫三件最重要的事，可存成圖檔。有三種外觀。','three',{v:[['原版','3todo'],['藍色','blue3todo'],['深色','dark3todo']]}],
 ['tool','draw.cf','流圖','為手機觸控設計的流程圖練習板，點一下就能連線。','flow'],
