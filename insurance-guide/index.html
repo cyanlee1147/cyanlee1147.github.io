@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><title>保險知識地圖</title>
+<meta name="claude:search" content="繁體中文的台灣保險知識網站。首頁是一張海島地圖，畫出保戶、保險公司、保經保代、主管機關之間保費、理賠和佣金的流向，點島嶼或主題就進入說明頁。50 個主題涵蓋保服、理賠、KYC、核保、壽險與產險、保險公司如何賺錢、保經合作流程和公會，另有名詞字典、三差試算和小測驗。也可稱為保險百科、保險入門教學。">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="保服、理賠、KYC、壽險產險、保險公司怎麼賺錢、保經怎麼合作：50 個台灣保險主題，點進去就有白話說明。">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Overpass:wght@500;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbfbf2,#0d1c24);--ink:light-dark(#13242e,#eaf1ee);--mut:light-dark(#4c5f69,#a4b7bf);--line:light-dark(#d9d8c4,#2a414d);--sea:light-dark(#bfe3ee,#12333f);--sea2:light-dark(#a9d6e4,#184250);--land:light-dark(#fbfbf2,#29434a);--land2:light-dark(#ece7cb,#1f363d);--con:light-dark(#a8551b,#e59a5c);--rt:light-dark(#c4096b,#ff72b3);--on:light-dark(#fff,#26000f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 Overpass,"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:900;line-height:1.25;margin:0;text-wrap:balance}p{margin:0 0 14px}a{color:inherit}
+button,input{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--rt);outline-offset:2px}
+.w{max-width:1200px;margin:auto;padding-inline:max(16px,4vw)}.mut{color:var(--mut)}.scroll{overflow-x:auto}[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+.top{position:sticky;top:0;z-index:9;background:var(--bg);border-bottom:2px solid var(--ink)}
+.top .w{display:flex;align-items:center;gap:0 6px}.brand{font-weight:900;font-size:18px;line-height:54px;text-decoration:none;margin-right:auto;white-space:nowrap}
+.top nav{display:flex}.top nav a{padding:0 10px;line-height:54px;text-decoration:none;font-weight:500;white-space:nowrap}
+.top nav a.on{color:var(--rt);font-weight:700}
+@media(max-width:400px){.brand{font-size:16px}.top nav a{padding:0 7px;font-size:15px}}
+</style>
+<header class="top"><div class="w"><a class="brand" href="#home">保險知識地圖</a><nav id="nav"><a href="#topics">主題</a><a href="#glossary">名詞</a><a href="#quiz">測驗</a></nav></div></header>
+
+<style>
+.hero{background:var(--sea)}
+.hero .w{display:grid;grid-template-columns:minmax(0,1fr);gap:4px 40px;padding-block:26px 10px;align-items:center}
+.hero h1{font-size:clamp(33px,5vw,52px);line-height:1.12}.hero p{margin:12px 0 16px;max-width:32em}
+.srch{width:100%;max-width:440px;height:50px;padding:0 16px;border:2px solid var(--ink);border-radius:4px;background:var(--bg);font-size:16px}
+#map{display:block;width:100%;max-width:640px;margin:auto}
+#map a{cursor:pointer}#map text{font-weight:700;fill:var(--ink)}#map .isl{transition:transform .2s}#map a:hover .isl{transform:translateY(-3px)}
+#map .r{fill:none;stroke:var(--rt);stroke-width:2.6;stroke-dasharray:7 6;animation:flow 1.4s linear infinite}#map .r2{stroke:var(--con)}
+#map .lb{fill:var(--rt);font-size:14px;paint-order:stroke;stroke:var(--sea);stroke-width:5px;stroke-linejoin:round}#map .lb2{fill:var(--con)}
+@keyframes flow{to{stroke-dashoffset:-13}}
+@media(min-width:860px){.hero .w{grid-template-columns:minmax(0,5fr) minmax(0,7fr);padding-block:34px}}
+</style>
+<main id="home"><section class="hero"><div class="w"><div><h1>保險知識地圖</h1><p>保服、理賠、KYC、保險公司怎麼賺錢、保經怎麼合作。順著錢和保單走一圈，點哪裡就看哪裡的說明。</p><input class="srch" id="q" type="search" placeholder="搜尋，例如：停效、佣金、公會" aria-label="搜尋主題與名詞"></div>
+<svg id="map" viewBox="0 0 440 400" role="group" aria-label="保險產業關係圖">
+<g fill="none" stroke="var(--sea2)" stroke-width="2"><path d="M14 40q10-8 20 0t20 0M352 24q10-8 20 0t20 0M196 214q8-6 16 0t16 0M20 214q8-6 16 0t16 0M396 214q8-6 16 0t16 0M190 382q10-8 20 0t20 0"/></g>
+<a href="#regulators"><g class="isl"><path d="M150 74q4-22 40-24 58-6 92 8 22 12 4 26-30 18-84 14-54-2-52-24z" fill="var(--land2)"/><path d="M156 68q6-18 38-19 54-5 84 7 18 9 4 20-28 14-78 11-48-2-48-19z" fill="var(--land)" stroke="var(--con)" stroke-width="1.5"/><path d="M176 66l4-40h14l4 40z" fill="#fff" stroke="var(--con)" stroke-width="1.5"/><path d="M178.500 41h17l1.500 12h-20z" fill="#d6127e"/><path d="M178 26h18l-9-11z" fill="#a8551b"/><path d="M196 22l60-14v26z" fill="#ffe27a" opacity=".75"/><text x="240" y="67" text-anchor="middle" font-size="15">主管機關</text><text x="238" y="82" text-anchor="middle" font-size="13" style="font-weight:500">發照、監理</text></g></a>
+<a href="#policy-life"><g class="isl"><path d="M8 318q-2-54 58-56 72-4 86 34 12 40-34 56-104 14-110-34z" fill="var(--land2)"/><path d="M14 310q0-46 54-48 66-2 78 32 8 36-34 48-94 12-98-32z" fill="var(--land)" stroke="var(--con)" stroke-width="1.5"/><path d="M34 290v-22l19-16 19 16v22z" fill="#fff" stroke="var(--con)" stroke-width="1.5"/><path d="M28 270l25-21 25 21" fill="none" stroke="#a8551b" stroke-width="5" stroke-linejoin="round"/><path d="M47 290v-13h12v13z" fill="#a8551b"/><path d="M84 270a24 24 0 0 1 48 0q-6-6-12 0-6-6-12 0-6-6-12 0-6-6-12 0z" fill="#d6127e"/><path d="M108 268v20q0 6 6 5" fill="none" stroke="var(--ink)" stroke-width="2.500"/><text x="80" y="313" text-anchor="middle" font-size="19">保戶</text><text x="80" y="331" text-anchor="middle" font-size="13" style="font-weight:500">一張保單的一生</text></g></a>
+<a href="#departments"><g class="isl"><path d="M282 316q-4-66 66-68 78-2 86 46 6 48-46 60-100 10-106-38z" fill="var(--land2)"/><path d="M288 308q-2-58 60-60 70 0 80 42 4 42-42 52-92 8-98-34z" fill="var(--land)" stroke="var(--con)" stroke-width="1.5"/><path d="M306 292v-58h34v58z" fill="#2b7a94"/><path d="M340 292v-58l8 5v53z" fill="#1c5a6f"/><path d="M362 292v-42h40v42z" fill="#e8a33d"/><path d="M402 292v-42l8 5v37z" fill="#b87a22"/><g fill="#fff" opacity=".9"><path d="M312 242h7v6h-7zM326 242h7v6h-7zM312 254h7v6h-7zM326 254h7v6h-7zM312 266h7v6h-7zM326 266h7v6h-7zM369 258h8v6h-8zM386 258h8v6h-8zM369 270h8v6h-8zM386 270h8v6h-8z"/></g><path d="M319 292v-10h8v10zM378 292v-9h9v9z" fill="#13242e"/><text x="358" y="314" text-anchor="middle" font-size="19">保險公司</text><text x="358" y="332" text-anchor="middle" font-size="13" style="font-weight:500">壽險、產險</text></g></a>
+<a href="#broker-flow"><g class="isl"><path d="M134 174q0-34 80-35 90 0 92 32 0 34-86 36-86 0-86-33z" fill="var(--land2)"/><path d="M140 167q2-27 76-28 80 0 84 26 0 28-80 30-80 0-80-28z" fill="var(--land)" stroke="var(--con)" stroke-width="1.5"/><path d="M152 170v-22h30v22z" fill="#d6127e"/><path d="M161 148v-6h12v6" fill="none" stroke="var(--ink)" stroke-width="2.500"/><path d="M152 157h30" stroke="#fff" stroke-width="2"/><text x="240" y="164" text-anchor="middle" font-size="18">保經、保代</text><text x="236" y="182" text-anchor="middle" font-size="13" style="font-weight:500">怎麼跟公司合作</text></g></a>
+<path class="r" d="M148 286Q214 252 284 282"/><path class="r r2" d="M286 330Q216 366 148 330"/><path class="r" d="M348 230Q350 188 306 172"/><path class="r" d="M134 180Q80 192 74 238"/>
+<text class="lb" x="216" y="262" text-anchor="middle">繳保費 →</text><text class="lb lb2" x="216" y="366" text-anchor="middle">← 理賠、保服</text><text class="lb" x="362" y="196">佣金</text><text class="lb" x="38" y="196">規劃</text>
+</svg></div></section>
+
+<style>
+.line{background:var(--ink);color:var(--bg)}.line .w{padding-block:20px 22px}.line h2{font-size:21px;margin-bottom:12px}
+.st{display:flex;overflow-x:auto;padding:4px 0 8px;scroll-snap-type:x proximity}
+.st a{flex:1 0 104px;text-align:center;text-decoration:none;position:relative;padding-top:30px;font-weight:700;scroll-snap-align:start}
+.st a::before{content:"";position:absolute;top:10px;left:0;right:0;height:5px;background:light-dark(#ff72b3,#c4096b)}.st a:first-child::before{left:50%}.st a:last-child::before{right:50%}
+.st a::after{content:"";position:absolute;top:3px;left:calc(50% - 10px);width:19px;height:19px;border-radius:50%;background:var(--bg);border:5px solid light-dark(#ff72b3,#c4096b)}
+.st a:hover{text-decoration:underline}.st small{display:block;font-size:13px;font-weight:400;opacity:.8}
+.cat{padding-top:40px}.cat>p{margin:2px 0 8px}.cat h2{font-size:27px}
+.ls{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:0 32px;border-top:2px solid var(--ink)}
+.ls a{display:block;text-decoration:none;padding:12px 26px 12px 0;border-bottom:1px solid var(--line);position:relative}
+.ls a::after{content:"";position:absolute;right:6px;top:24px;width:8px;height:8px;border:solid var(--con);border-width:2.500px 2.500px 0 0;transform:rotate(45deg)}
+.ls a:hover b{color:var(--rt)}.ls b{display:block;font-size:18px;line-height:1.5}.ls span{color:var(--mut);font-size:15px;line-height:1.55;display:block}
+.ls .seen b::after{content:"看過";font-size:13px;font-weight:500;color:var(--con);margin-left:8px}
+</style>
+<section class="line"><div class="w"><h2>跟著一張保單走</h2><div class="st" id="st"></div></div></section>
+<div class="w" id="topics"></div></main>
+
+<style>
+.pg{display:grid;grid-template-columns:minmax(0,1fr);gap:0 56px;padding-block:22px 10px}
+.side{display:none}article{max-width:760px}
+.hd{background:var(--sea)}.hd .w{padding-block:20px 24px}.hd a{font-size:15px}.hd h1{font-size:clamp(29px,5vw,44px);margin:6px 0 8px}.hd p{font-size:18px;margin:0;max-width:34em}
+article h2{font-size:22px;margin:30px 0 10px}article ul{padding-left:1.2em;margin:0 0 16px}article li{margin:6px 0}article li::marker{color:var(--con)}
+article strong{font-weight:700;color:var(--con)}article p a,article li a,article td a{color:var(--rt)}
+table{width:100%;border-collapse:collapse;margin:4px 0 20px;border-top:2px solid var(--ink)}th,td{text-align:left;vertical-align:top;padding:10px 14px 10px 0;border-bottom:1px solid var(--line)}th{font-size:14px;color:var(--mut);font-weight:500}td:first-child{font-weight:700}
+ol.steps{list-style:none;margin:6px 0 20px;padding:0;counter-reset:s}ol.steps li{counter-increment:s;position:relative;padding:0 0 16px 46px;margin:0}
+ol.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;background:var(--rt);color:var(--on);font:800 16px/32px Overpass,sans-serif;text-align:center;z-index:1}
+ol.steps li:not(:last-child)::after{content:"";position:absolute;left:13px;top:28px;bottom:0;border-left:4px dotted var(--rt)}ol.steps b{display:block}
+.nt,.eg{padding:14px 16px;margin:0 0 18px;border-radius:4px}.nt{background:var(--sea)}.eg{background:var(--land2)}.nt b,.eg b{display:block}
+.br{margin:20px 0}.br div{margin:8px 0}.br i{display:block;height:22px;background:var(--con)}.br div:first-of-type i{background:var(--rt)}.br span{display:flex;justify-content:space-between;font-weight:500}.br small{color:var(--mut);font-size:14px}
+.calc{background:var(--sea);padding:18px 16px;border-radius:4px;margin:0 0 20px}.calc label{display:block;margin-top:12px;font-weight:500}.calc label span{float:right;font-weight:800}.calc input{width:100%;height:32px;accent-color:var(--rt);margin:0}
+.calc .res{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:16px}.res b{display:block;font-size:22px;line-height:1.3}.res .sum{grid-column:1/-1;border-top:2px solid var(--ink);padding-top:10px}.res .sum b{font-size:30px}.neg{color:light-dark(#b3261e,#ff9a8f)}
+.src{border-top:2px solid var(--ink);margin-top:30px;padding-top:12px;font-size:15px}.src a{display:block;padding:7px 0}
+.rel{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 0}.rel a{display:block;padding:9px 14px;border:2px solid var(--ink);border-radius:4px;text-decoration:none;font-weight:700}.rel a:hover{background:var(--ink);color:var(--bg)}
+.pn{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:28px}.pn a{text-decoration:none;font-weight:700;padding:12px 0}.pn small{display:block;color:var(--mut);font-weight:400}.pn a:last-child{text-align:right;grid-column:2}
+@media(min-width:960px){.pg{grid-template-columns:minmax(0,760px) minmax(0,1fr)}.side{display:block;padding-top:6px}.side div{position:sticky;top:80px;max-height:calc(100vh - 100px);overflow:auto}.side b{display:block;margin-bottom:6px}.side a{display:block;text-decoration:none;padding:7px 0;border-bottom:1px solid var(--line)}.side a[aria-current]{color:var(--rt);font-weight:700}}
+@media(max-width:600px){table.wide thead{display:none}table.wide tr{display:grid;padding:10px 0;border-bottom:1px solid var(--line)}table.wide td{display:flow-root;border:0;padding:3px 0 3px 7.500em}table.wide td:first-child{padding-left:0;font-size:17px}table.wide td:not(:first-child)::before{content:attr(data-l);float:left;width:7.500em;margin-left:-8.600em;color:var(--mut);font-size:14px}table.wide td:empty{display:none}}
+#gl input{margin:0 0 6px}.gl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:0 32px}.gl a{text-decoration:none;border-bottom:1px solid var(--line);padding:12px 0}.gl b{font-size:17px}.gl small{color:var(--con);margin-left:8px;font-size:14px}.gl span{display:block;color:var(--mut);font-size:15px}
+.op{display:grid;gap:10px;margin:18px 0}.op button{min-height:50px;text-align:left;padding:8px 16px;border:2px solid var(--ink);border-radius:4px;background:none;font-weight:500}.op .ok{background:#1d6f5c;color:#fff}.op .no{background:#b3261e;color:#fff}
+.go{min-height:48px;padding:0 24px;border:0;border-radius:4px;background:var(--rt);color:var(--on);font-weight:700}
+</style>
+<main id="page" hidden></main>
+
+<style>footer{margin-top:56px;background:var(--sea)}footer .w{padding-block:24px;font-size:15px}footer p{max-width:46em;margin-bottom:8px}</style>
+<footer><div class="w"><p>內容整理自台灣法規、公會與新聞資料，2026 年 12 月更新，由 Claude 協助撰寫。僅供學習，不構成投保、法律或稅務建議；實際權益以保單條款和主管機關公告為準。</p><a href="https://cyanlee1147.github.io/">回 Cyan 的專案櫃</a></div></footer>
+<script src="topics.js"></script>
+<script>{
+const $=i=>document.getElementById(i),by=Object.fromEntries(T.map(t=>[t.id,t]));
+let seen=[];try{seen=JSON.parse(localStorage.getItem('ins-seen')||'[]')}catch{}
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/\[\[([a-z-]+)\|(.+?)\]\]/g,'<a href="#$1">$2</a>');
+const row=t=>`<a href="#${t.id}" class="${seen.includes(t.id)?'seen':''}"><b>${t.t}</b><span>${t.s}</span></a>`;
+const B={
+ p:x=>`<p>${fmt(x)}</p>`,h:x=>`<h2>${fmt(x)}</h2>`,ul:x=>`<ul>${x.map(i=>`<li>${fmt(i)}</li>`).join('')}</ul>`,
+ steps:x=>`<ol class="steps">${x.map(([a,b])=>`<li><b>${fmt(a)}</b>${fmt(b)}</li>`).join('')}</ol>`,
+ t:(h,r)=>`<table class="${h.length>2?'wide':''}">${`<thead><tr>${h.map(i=>`<th scope="col">${fmt(i)}</th>`).join('')}</tr></thead>`}<tbody>${r.map(q=>`<tr>${q.map((i,n)=>`<td data-l="${esc(h[n])}">${fmt(i)}</td>`).join('')}</tr>`).join('')}</tbody></table>`,
+ note:x=>`<div class="nt"><b>提醒</b>${fmt(x)}</div>`,eg:x=>`<div class="eg"><b>舉例</b>${fmt(x)}</div>`,
+ bars:(t,r,n)=>`<div class="br"><b>${t}</b>${r.map(([a,v])=>`<div><span>${a}<b>${v}%</b></span><i style="width:${v*2}%"></i></div>`).join('')}<small>${n}</small></div>`,
+ calc:()=>`<div class="calc"><b>三差試算</b><p class="mut">假設今年收保費 1,000 萬元、手上有 1 億元資金，拉動看看損益。數字是示範用。</p>
+ <label for="c1">預期理賠 400 萬元，實際理賠<span id="v1"></span></label><input id="c1" type="range" min="200" max="700" step="10" value="360">
+ <label for="c2">預定利率 2%，實際投資報酬<span id="v2"></span></label><input id="c2" type="range" min="-1" max="6" step="0.1" value="3">
+ <label for="c3">預算費用 200 萬元，實際費用<span id="v3"></span></label><input id="c3" type="range" min="100" max="350" step="10" value="220">
+ <output class="res" id="res" for="c1 c2 c3"></output></div>`};
+const calc=()=>{const a=+$('c1').value,b=+$('c2').value,c=+$('c3').value;$('v1').textContent=a+' 萬';$('v2').textContent=b.toFixed(1)+'%';$('v3').textContent=c+' 萬';
+ const d=[400-a,Math.round((b-2)*100),200-c],f=n=>`<b class="${n<0?'neg':''}">${n>0?'+':n<0?'−':''}${Math.abs(n)} 萬</b>`,s=d[0]+d[1]+d[2];
+ $('res').innerHTML=['死差','利差','費差'].map((n,i)=>`<div>${n}${f(d[i])}</div>`).join('')+`<div class="sum">${s<0?'合計虧損':'合計利潤'}${f(s)}</div>`};
+const head=(t,s,back='<a href="#topics">全部主題</a>')=>`<div class="hd"><div class="w">${back}<h1>${t}</h1><p>${s}</p></div></div>`;
+$('st').innerHTML=[['read-policy','看懂保單','規劃'],['new-business','新契約','送件'],['kyc','KYC','認識客戶'],['underwriting','核保','評估風險'],['cooling-off','撤銷權','10 天反悔'],['policy-service','保服','各種變更'],['lapse','停效復效','繳費中斷'],['claims','理賠','發生事故'],['dispute','申訴評議','有爭議時']].map(([i,a,b])=>`<a href="#${i}">${a}<small>${b}</small></a>`).join('');
+const list=()=>{const k=$('q').value.trim().toLowerCase(),hit=t=>!k||(t.t+t.s+JSON.stringify(t.b)).toLowerCase().includes(k);
+ let h=Object.entries(CATS).map(([c,[n,d]])=>{const l=T.filter(t=>t.c===c&&hit(t));if(k)l.sort((a,b)=>(b.t.toLowerCase().includes(k))-(a.t.toLowerCase().includes(k)));return l.length?`<section class="cat"><h2>${n}</h2><p class="mut">${d}</p><div class="ls">${l.map(row).join('')}</div></section>`:''}).join('');
+ if(k){const g=G.filter(x=>x.join(' ').toLowerCase().includes(k));if(g.length)h=`<section class="cat"><h2>名詞</h2><div class="gl">${g.map(gl).join('')}</div></section>`+h}
+ $('topics').innerHTML=h||'<p style="padding:40px 0">找不到相關內容，換個關鍵字試試。</p>'};
+const gl=([a,e,d,i])=>`<a href="#${i}"><b>${a}</b><small>${esc(e)}</small><span>${d}</span></a>`;
+const topic=t=>{const l=T.filter(x=>x.c===t.c),n=T.indexOf(t),p=T[n-1],x=T[n+1];
+ if(!seen.includes(t.id)){seen.push(t.id);try{localStorage.setItem('ins-seen',JSON.stringify(seen))}catch{}}
+ $('page').innerHTML=head(t.t,t.s,`<a href="#topics">全部主題</a>，${CATS[t.c][0]}`)+`<div class="w pg"><article>${t.b.map(([k,...a])=>B[k](...a)).join('')}
+ <h2>接著看</h2><div class="rel">${t.r.map(i=>i==='glossary'?'<a href="#glossary">名詞字典</a>':`<a href="#${i}">${by[i].t}</a>`).join('')}</div>
+ ${t.src.length?`<div class="src"><b>資料來源</b>${t.src.map(i=>`<a href="${SRC[i][1]}" target="_blank" rel="noopener">${SRC[i][0]}</a>`).join('')}</div>`:''}
+ <div class="pn">${p?`<a href="#${p.id}"><small>上一篇</small>${p.t}</a>`:''}${x?`<a href="#${x.id}"><small>下一篇</small>${x.t}</a>`:''}</div></article>
+ <aside class="side"><div><b>${CATS[t.c][0]}</b>${l.map(i=>`<a href="#${i.id}" ${i===t?'aria-current="page"':''}>${i.t}</a>`).join('')}</div></aside></div>`;
+ if($('c1')){$('page').querySelector('.calc').addEventListener('input',calc);calc()}};
+const gloss=()=>{$('page').innerHTML=head('名詞字典',`${G.length} 個保險常見詞，點進去看完整說明。`)+'<div class="w" id="gl" style="padding-top:22px"><input class="srch" id="gq" type="search" placeholder="搜尋名詞或英文縮寫" aria-label="搜尋名詞"><div class="gl" id="gr"></div></div>';
+ const f=()=>{const k=$('gq').value.trim().toLowerCase();$('gr').innerHTML=G.filter(x=>x.slice(0,3).join(' ').toLowerCase().includes(k)).map(gl).join('')||'<p>找不到這個名詞。</p>'};$('gq').addEventListener('input',f);f()};
+let qi=0,ok=0;
+const ask=()=>{const q=Q[qi];$('page').innerHTML=head('小測驗',`共 ${Q.length} 題，答完馬上看解說。`)+`<div class="w" style="padding-top:22px"><article id="qa"></article></div>`;
+ if(!q){$('qa').innerHTML=`<h2>答對 ${ok} 題，共 ${Q.length} 題</h2><p>${ok===Q.length?'全部答對。':'答錯的題目，可以回主題頁再看一次。'}</p><button class="go" id="nx">再測一次</button>`;$('nx').onclick=()=>{qi=ok=0;ask()};return}
+ $('qa').innerHTML=`<p class="mut">第 ${qi+1} 題，共 ${Q.length} 題</p><h2 style="margin-top:0">${q[0]}</h2><div class="op">${q[1].map((o,i)=>`<button type="button" data-i="${i}">${o}</button>`).join('')}</div><div id="ex" aria-live="polite"></div>`;
+ $('qa').querySelector('.op').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const i=+b.dataset.i,r=i===q[2];ok+=r;[...b.parentNode.children].forEach((x,n)=>{x.disabled=true;if(n===q[2])x.className='ok';else if(n===i)x.className='no'});
+ $('ex').innerHTML=`<div class="nt"><b>${r?'答對了':'答錯了，正解是「'+q[1][q[2]]+'」'}</b>${q[3]} <a href="#${q[4]}">看說明</a></div><button class="go" id="nx">${qi+1<Q.length?'下一題':'看結果'}</button>`;$('nx').onclick=()=>{qi++;ask();scrollTo(0,0)}}};
+const go=()=>{const h=location.hash.slice(1)||'home',t=by[h],sub=t||h==='glossary'||h==='quiz';$('home').hidden=!!sub;$('page').hidden=!sub;
+ document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.hash==='#'+(t?'topics':h)));
+ if(t)topic(t);else if(h==='glossary')gloss();else if(h==='quiz')ask();else list();
+ document.title=(t?t.t+'｜':h==='glossary'?'名詞字典｜':h==='quiz'?'小測驗｜':'')+'保險知識地圖';
+ if(h==='topics')$('topics').scrollIntoView();else scrollTo(0,0)};
+$('q').addEventListener('input',list);$('q').addEventListener('keydown',e=>{if(e.key==='Enter'){e.target.blur();$('topics').scrollIntoView()}});
+addEventListener('hashchange',go);go();
+}</script></body></html>
