@@ -4,6 +4,10 @@
 <title>Cyan 的專案櫃</title>
 <meta name="claude:search" content="A portfolio page for Cyan's public GitHub projects, sorted into six categories. Each card has a hand-drawn icon that moves on hover, a link to the live web page and a link to the GitHub repository. Visitors filter by category or search. Bright cyan hero with a toy shelf of all the icons. Also: project gallery, link hub, 作品集.">
 <meta name="description" content="Cyan 在 GitHub 上的公開專案：AI 與自動化、語言學習、數據筆記、旅行、小工具與個人網站。">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icons/favicon.svg" type="image/svg+xml"><link rel="icon" href="/icons/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="專案櫃">
+<meta name="theme-color" content="#14c4dc" media="(prefers-color-scheme:light)"><meta name="theme-color" content="#0a5a68" media="(prefers-color-scheme:dark)">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@500;800&family=Noto+Sans+TC:wght@400;500;700&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#08242b);--ink:light-dark(#0b2b33,#e9fafc);--soft:light-dark(#46636a,#a5c6cc);--card:light-dark(#fff,#0f323b);--line:light-dark(#cfe3e6,#24505a);--cy:light-dark(#14c4dc,#0a5a68);--btn:light-dark(#0b2b33,#ffd23f);--btnt:light-dark(#fff,#0b2b33);--shelf:light-dark(#fff,#7fd3df)}
@@ -35,13 +39,14 @@ svg.i{display:block;width:100%;overflow:visible}svg.i *{transform-box:fill-box;t
 h1{font-size:clamp(38px,5vw,60px)}
 .hero p{margin:16px 0 24px;font-size:17px;max-width:28em}
 .gh{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:24px;background:var(--btn);color:var(--btnt);font-weight:700;text-decoration:none}
+.ins{font:inherit;font-weight:700;cursor:pointer;background:none;color:var(--ink);border:2px solid var(--ink);margin-top:6px}
 .shelf{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));row-gap:clamp(12px,2vw,26px)}
 .toy{display:block;padding:0 9%;border-bottom:clamp(5px,.8vw,9px) solid var(--shelf);cursor:pointer;transition:transform .2s}
 .toy svg{transition:transform .25s}.toy:hover svg{transform:translateY(-8%) scale(1.12)}
 @media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
 </style>
 <header class="hero"><div class="wrap">
-<div><h1>Cyan 的<span style="white-space:nowrap">專案櫃</span></h1><p>我放在 GitHub 上的公開專案：AI 工具、自動化、學習筆記，還有替旅行做的小網站。點圖示就會帶你到那個專案。</p><a class="gh" href="https://github.com/cyanlee1147" target="_blank" rel="noopener">前往我的 GitHub</a></div>
+<div><h1>Cyan 的<span style="white-space:nowrap">專案櫃</span></h1><p>我放在 GitHub 上的公開專案：AI 工具、自動化、學習筆記，還有替旅行做的小網站。點圖示就會帶你到那個專案。</p><a class="gh" href="https://github.com/cyanlee1147" target="_blank" rel="noopener">前往我的 GitHub</a> <button class="gh ins" id="ins" type="button" hidden>安裝成 App</button></div>
 <nav class="shelf" id="shelf" aria-label="所有專案圖示"></nav>
 </div></header>
 
@@ -159,6 +164,10 @@ $('q').addEventListener('input',show);
 $('shelf').addEventListener('click',e=>{const x=e.target.closest('a');if(!x)return;e.preventDefault();$('q').value='';pick('');const t=$('p'+x.dataset.n);
  t.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'center'});t.querySelector('a').focus({preventScroll:true});t.classList.add('hit','on');setTimeout(()=>t.classList.remove('hit','on'),2600)});
 $('list').addEventListener('click',e=>{const x=e.target.closest('.ver button');if(!x)return;const a=x.closest('.card');a.querySelectorAll('.ver button').forEach(z=>z.setAttribute('aria-pressed',z===x));a.querySelector('.live').href=W+x.dataset.r+'/';a.querySelector('.code').href=U+x.dataset.r;a.querySelector('.repo').textContent=x.dataset.r});
+// 瀏覽器允許安裝時才顯示「安裝成 App」
+let ask;addEventListener('beforeinstallprompt',e=>{e.preventDefault();ask=e;$('ins').hidden=false});
+addEventListener('appinstalled',()=>$('ins').hidden=true);
+$('ins').addEventListener('click',()=>{if(ask){ask.prompt();ask=null;$('ins').hidden=true}});
 // 手機沒有滑鼠：卡片滑到畫面中間時動一下
 if(matchMedia('(hover:none)').matches){const seen=new IntersectionObserver(l=>l.forEach(e=>e.target.classList.toggle('on',e.isIntersecting)),{rootMargin:'-35% 0px -35% 0px'});document.querySelectorAll('.card').forEach(e=>seen.observe(e))}
 }</script></body></html>
