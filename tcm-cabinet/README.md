@@ -9,6 +9,7 @@
 - `index.html`：網頁本體，不需要建置
 - `art.js`：每味藥材、食材的 SVG 插圖
 - `herbs.json`、`foods.json`、`recipes.json`：藥材、食材、料理
+- `qa.json`：症狀喝什麼、常見問答
 - `books.json`：經典精讀（原文、白話、解析）
 - `suwen.json`、`nanjing.json`、`yaoxing.json`：全文
 

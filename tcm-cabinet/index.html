@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="zh-Hant"><head><meta charset="utf-8"><title>百子櫃中醫書房</title>
-<meta name="claude:search" content="繁體中文的中藥與中醫經典網站。首頁是一座可以拉開抽屜的藥櫃，每味藥材與食材都有插圖，能查性味、功效、料理方法和注意事項，照食譜做藥膳，並逐段閱讀黃帝內經、大醫精誠等醫書的原文、白話與解析。墨綠漆櫃配黃銅拉環的外觀。也可稱為中藥百科、食療食譜、中醫古籍閱讀器。">
+<meta name="claude:search" content="繁體中文的中藥與中醫經典網站。首頁是一座可以拉開抽屜的藥櫃，每味藥材與食材都有插圖，能查性味、功效、料理方法和注意事項，照食譜做藥膳，也能從症狀查可以喝什麼，並逐段閱讀黃帝內經、大醫精誠等醫書的原文、白話與解析。墨綠漆櫃配黃銅拉環的外觀。也可稱為中藥百科、食療食譜、中醫古籍閱讀器。">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Noto+Sans+TC:wght@400;500;700&display=swap">
 <style>
@@ -22,7 +22,7 @@ nav{display:flex}nav a{padding:0 11px;line-height:46px;text-decoration:none;bord
 nav a.on{border-color:var(--brass);font-weight:700}
 @media(max-width:620px){header .w{gap:0}.brand{line-height:42px}nav{width:100%;justify-content:space-between}nav a{padding:0 6px;line-height:41px}}
 </style>
-<header><div class="w"><a class="brand" href="#home">百子櫃中醫書房</a><nav id="nav"><a href="#herbs">藥材</a><a href="#foods">食材</a><a href="#recipes">料理</a><a href="#books">經典</a><a href="#saved">收藏</a></nav></div></header>
+<header><div class="w"><a class="brand" href="#home">百子櫃中醫書房</a><nav id="nav"><a href="#herbs">藥材</a><a href="#foods">食材</a><a href="#recipes">料理</a><a href="#books">經典</a><a href="#ask">問答</a><a href="#saved">收藏</a></nav></div></header>
 <style>
 .hero{background:var(--lac);color:#fff;padding:22px 0 0}
 .hero p{color:#cfe3da;max-width:36em}
@@ -61,6 +61,7 @@ ul.m{list-style:none;padding:0;margin:0}ul.m li{padding:8px 0;border-bottom:1px 
 .or{font:21px/2 var(--kai);white-space:pre-line}.par h3{font-size:16px;color:var(--red);margin-bottom:3px}.par p{margin:0 0 12px}
 .only .par{display:block;border:0;padding:8px 0}.only .tr{display:none}
 .full{font:20px/2.05 var(--kai);max-width:38em}.full p{margin:0 0 14px}
+.qa{border-bottom:1px solid var(--line);max-width:46em}.qa summary{font:700 20px/1.4 var(--kai);padding:14px 0;cursor:pointer}.qa .links{padding-bottom:18px}
 .pn{display:flex;justify-content:space-between;gap:12px;margin-top:24px}.pn a{padding:10px 0}
 footer{background:var(--lac);color:#cfe3da;font-size:14px}footer .w{padding-block:24px 34px}
 </style>
@@ -94,7 +95,7 @@ cup:o('M10 26h38q0 26-13 29H23Q10 52 10 26z','#e9f2ee')+o('M29 26h19q0 26-13 29h
 const pic=k=>`<svg viewBox="0 0 64 64" aria-hidden="true">${ART[k]||ART.leaf}</svg>`;
 const FP={'穀物豆類':'grain','蔬菜菇類':'veg','水果':'fruit','肉蛋海鮮':'meat','堅果調味':'nut'},RP=r=>r.g=='茶飲'?'cup':'pot';
 const item=(h,p,t,e,s)=>`<a class="it" href="#${h}">${p}<div><b>${E(t)}</b><em>${E(e)}</em><span>${E(s)}</span></div></a>`;
-const HI=h=>item('herb-'+h.id,ART2(h.id),h.t,h.xw.split('，')[1],h.s),FI=f=>item('food-'+f.id,ART2(f.id),f.t,'性'+f.x,f.s),RI=r=>item('recipe-'+r.id,pic(RP(r)),r.t,r.s.split('，').pop(),r.d);
+const HI=h=>item('herb-'+h.id,ART2(h.id),h.t,h.xw.split('，')[1],h.s),FI=f=>item('food-'+f.id,ART2(f.id),f.t,'性'+f.x,f.s),QI=x=>item('ask-'+x.id,pic('cup'),x.t,'',x.d),RI=r=>item('recipe-'+r.id,pic(RP(r)),r.t,r.s.split('，').pop(),r.d);
 const find=(a,i)=>D[a].find(x=>x.id==i);
 const big=i=>`<div class="plate">${ART2(i)}</div>`;
 const photo=x=>`<p><a href="https://commons.wikimedia.org/w/index.php?title=Special:MediaSearch&type=image&search=${encodeURIComponent(x.ph)}" target="_blank" rel="noopener">看「${E(x.t)}」的實物照片（維基共享資源）</a></p>`;
@@ -108,14 +109,15 @@ const list=(title,intro,arr,fn,groups,key=x=>x.g)=>{app.innerHTML=`<div class="w
 const uniq=a=>[...new Set(a.map(x=>x.g))];
 const V={
 home(){const pool=D.books.flatMap(b=>b.ch.flatMap((c,i)=>c.p.filter(p=>p.o.length<150).map(p=>({b,c,i,p})))),n=new Date(),q=pool[(n.getFullYear()*372+n.getMonth()*31+n.getDate())*7%pool.length];
- app.innerHTML=`<div class="hero"><div class="w" style="padding-block:0"><h1>拉開抽屜，認識一味藥</h1><p style="margin-top:8px">${D.herbs.length} 味藥材、${D.foods.length} 種食材、${D.recipes.length} 道料理，還有 ${D.books.length} 部醫書的原文與解析。</p><form class="srch" id="sf"><input id="q" type="search" placeholder="找藥材、功效或料理，例如 潤肺" aria-label="搜尋"></form></div><div class="cab"><div class="w dr" id="dr" style="padding-block:0">${HERO.map(t=>D.herbs.find(h=>h.t==t)).filter(Boolean).map(h=>`<a href="#herb-${h.id}"><b>${ART2(h.id)}${E(h.t)}</b><i></i></a>`).join('')}</div></div></div>
+ app.innerHTML=`<div class="hero"><div class="w" style="padding-block:0"><h1>拉開抽屜，認識一味藥</h1><p style="margin-top:8px">${D.herbs.length} 味藥材、${D.foods.length} 種食材、${D.recipes.length} 道料理，還有 ${D.books.length} 部醫書的原文與解析。</p><form class="srch" id="sf"><input id="q" type="search" placeholder="找藥材、症狀或料理，例如 口乾" aria-label="搜尋"></form></div><div class="cab"><div class="w dr" id="dr" style="padding-block:0">${HERO.map(t=>D.herbs.find(h=>h.t==t)).filter(Boolean).map(h=>`<a href="#herb-${h.id}"><b>${ART2(h.id)}${E(h.t)}</b><i></i></a>`).join('')}</div></div></div>
  <div class="w"><div id="res"></div><div id="hm"><div class="row"><h2>中醫必讀的書</h2><a href="#books">看介紹與讀法</a></div><div class="shelf">${D.books.map(b=>`<a class="sp" style="background:${b.c}" href="#book-${b.id}">${E(b.t.replace('黃帝內經・',''))}</a>`).join('')}</div>
+ <section style="margin-top:34px"><div class="row"><h2>哪裡不舒服，喝什麼</h2><a href="#ask">全部問答</a></div><div class="links">${D.qa.s.map(x=>`<a href="#ask-${x.id}">${E(x.t)}</a>`).join('')}</div></section>
  <section style="margin-top:34px"><div class="row"><h2>今天讀一段</h2><a href="#book-${q.b.id}-${q.i+1}">讀整篇</a></div><p class="q">${E(q.p.o)}</p><p style="max-width:44em">${E(q.p.v)}</p><p class="mut sm">《${E(q.b.t)}》${E(q.c.t)}</p></section>
  <section style="margin-top:34px"><div class="row"><h2>今晚可以煮</h2><a href="#recipes">全部料理</a></div><div class="list">${['shanyaomuer','sishen','liziji','xiaomizhou','juhuacha','yinerlianzi'].map(i=>RI(find('recipes',i))).join('')}</div></section></div></div>`;
  $('#sf').onsubmit=e=>{e.preventDefault();$('#q').blur()};
  $('#q').oninput=e=>{const k=e.target.value.trim(),R=$('#res');$('#hm').hidden=!!k;document.querySelector('.cab').hidden=!!k;if(!k){R.innerHTML='';return}
   const hit=x=>JSON.stringify(x).includes(k),h=D.herbs.filter(hit),f=D.foods.filter(hit),r=D.recipes.filter(hit),b=D.books.flatMap(b=>b.ch.map((c,i)=>({b,c,i}))).filter(x=>(x.b.t+x.c.t+x.c.p.map(p=>p.o+p.v).join('')).includes(k)),s=(t,a)=>a.length?`<h2 style="margin:18px 0 4px">${t}（${a.length}）</h2><div class="list">${a.join('')}</div>`:'';
-  R.innerHTML=s('藥材',h.map(HI))+s('食材',f.map(FI))+s('料理',r.map(RI))+s('經典精讀',b.map(x=>item(`book-${x.b.id}-${x.i+1}`,'',x.b.t,'',x.c.t)))||`<p>找不到「${E(k)}」。可以換成功效試試，例如 健脾、安神、清熱。</p>`}},
+  R.innerHTML=s('症狀喝什麼',D.qa.s.filter(hit).map(QI))+s('常見問答',D.qa.q.filter(hit).map(x=>item('ask-q-'+x.id,'',x.t,'',x.a[0].slice(0,46)+'…')))+s('藥材',h.map(HI))+s('食材',f.map(FI))+s('料理',r.map(RI))+s('經典精讀',b.map(x=>item(`book-${x.b.id}-${x.i+1}`,'',x.b.t,'',x.c.t)))||`<p>找不到「${E(k)}」。可以換成功效試試，例如 健脾、安神、清熱。</p>`}},
 herbs(){list('藥材','依傳統功效分類，點進去看料理方法和注意事項。',D.herbs,HI,uniq(D.herbs))},
 foods(){list('食材','廚房裡常見的食物，中醫怎麼看它的寒熱。',D.foods,FI,[...uniq(D.foods),'寒涼','平性','溫熱'],(f,g)=>({寒涼:/^(寒|涼|微寒)/,平性:/^平/,溫熱:/^(溫|熱)/})[g]?.test(f.x)||f.g)},
 recipes(){list('料理','材料都標明份量，藥材用量抓得偏少，適合家常吃。',D.recipes,RI,uniq(D.recipes))},
@@ -136,12 +138,15 @@ async book(id,ch){const b=find('books',id);if(!b)return V.books();
 async full(id,n){const b=find('books',id);if(!b?.full)return V.books();const at=location.hash,l=await get(b.full),x=l.find(y=>y.n==n);if(location.hash!=at)return;if(!x)return V.book(id);
  const a=id=='yaoxing'?x.x.replace(/([。；])/g,'$1\n').split('\n'):x.x.split(/(?=(?:黃帝|雷公|少師)?(?:岐伯)?(?:帝|岐伯|黃帝|雷公)(?:問|對|稽首|再拜)*曰：)/),ex=b.ch.findIndex(c=>c.t.startsWith(x.t));
  app.innerHTML=head('book-'+id,b.t,'',x.t,id=='suwen'?`素問・第 ${x.n} 篇，全文`:'全文',`full-${id}-${n}`)+`<div class="w">${ex>=0?`<p><a href="#book-${id}-${ex+1}">這篇有白話與解析，去看精讀版</a></p>`:'<p class="mut">這篇目前只有原文。</p>'}${id=='suwen'&&(n==72||n==73)?'<p class="mut">這篇在唐代已經亡佚，今本一般認為是後人補作，未經古本比對。</p>':''}<div class="full">${a.filter(Boolean).map(p=>`<p>${E(p)}</p>`).join('')}</div><div class="pn">${l[n-2]?`<a href="#full-${id}-${n-1}">← ${E(l[n-2].t)}</a>`:'<span></span>'}${l[n]?`<a href="#full-${id}-${+n+1}">下一篇 ${E(l[n].t)}</a>`:'<span></span>'}</div></div>`},
-saved(){const r=sv.map(k=>{const [t,i,n]=k.split('-');if(t=='herb'||t=='food'||t=='recipe'){const x=find(t+'s',i);return x?({herb:HI,food:FI,recipe:RI})[t](x):''}const b=find('books',i);return b?item(k,'',b.t,'',t=='full'?(i=='suwen'?`全文第 ${n} 篇`:`全文 ${n}`):n?b.ch[n-1]?.t:b.au):''}).join('');
+ask(i){const nm=l=>{const [t,k,n]=l.split('-');return t=='herbs'?'看藥材':t=='ask'?D.qa.s.find(x=>x.id==k).t+'喝什麼':t=='book'?(n?find('books',k).ch[n-1].t:find('books',k).t):find(t+'s',k).t},x=i&&D.qa.s.find(x=>x.id==i),lk=a=>links('相關內容',a.map(l=>[l,nm(l)]));
+ if(x){app.innerHTML=head('ask','問答','',x.t,'可以喝：'+x.d,'ask-'+i)+`<div class="w"><p style="max-width:44em">${E(x.w)}</p><div class="two" style="margin-top:20px"><section class="sec"><h2>材料</h2><ul class="m">${x.m.map(y=>`<li>${E(y)}</li>`).join('')}</ul></section><section class="sec"><h2>怎麼煮</h2><ol class="st">${x.p.map(y=>`<li>${E(y)}</li>`).join('')}</ol></section></div><div class="warn"><p><b>這些人先不要喝</b></p><p>${E(x.n)}</p></div><div class="warn"><p><b>有這些情況要看醫生</b></p><p>${E(x.r)}</p></div>${lk(x.l)}</div>`;return}
+ app.innerHTML=`<div class="w"><h1>身體問答</h1><p class="mut" style="margin:8px 0 16px;max-width:44em">這些是傳統的家常喝法，用來舒緩輕微不適，不是治療。症狀嚴重、一直沒好，或正在服藥、懷孕，請先問醫師或藥師。</p><h2>什麼症狀，喝什麼</h2><div class="list">${D.qa.s.map(QI).join('')}</div><h2 style="margin:36px 0 6px">常見問答</h2>${D.qa.q.map(q=>`<details class="qa"${i=='q'&&location.hash.split('-')[2]==q.id?' open':''}><summary>${E(q.t)}</summary>${q.a.map(p=>`<p>${E(p)}</p>`).join('')}${q.l.length?`<div class="links">${q.l.map(l=>`<a href="#${l}">${E(nm(l))}</a>`).join('')}</div>`:''}</details>`).join('')}</div>`;app.querySelector('details[open]')?.scrollIntoView()},
+saved(){const r=sv.map(k=>{const [t,i,n]=k.split('-');if(t=='ask'){const x=D.qa.s.find(x=>x.id==i);return x?QI(x):''}if(t=='herb'||t=='food'||t=='recipe'){const x=find(t+'s',i);return x?({herb:HI,food:FI,recipe:RI})[t](x):''}const b=find('books',i);return b?item(k,'',b.t,'',t=='full'?(i=='suwen'?`全文第 ${n} 篇`:`全文 ${n}`):n?b.ch[n-1]?.t:b.au):''}).join('');
  app.innerHTML=`<div class="w"><h1>收藏</h1>${r?`<div class="list" style="margin-top:14px">${r}</div>`:'<p style="margin-top:12px">還沒有收藏。打開任一味藥材、料理或文章，按「加入收藏」就會出現在這裡。</p>'}<p class="mut sm" style="margin-top:20px">收藏存在這台裝置的瀏覽器裡，換裝置看不到。</p></div>`}};
 const go=async first=>{const [v,i,n]=(location.hash.slice(1)||'home').split('-'),k=Object.hasOwn(V,v)?v:'home';
  const tab=({herb:'herbs',food:'foods',recipe:'recipes',book:'books',full:'books'})[k]||k;document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.hash=='#'+tab));
  try{await V[k](i,n)}catch(e){console.error(e);app.innerHTML='<div class="w"><p>內容沒有載入成功，請檢查網路後重新整理。</p></div>'}
- if(first!==true)scrollTo(0,0)};
+ if(first!==true&&!app.querySelector('details[open]'))scrollTo(0,0)};
 addEventListener('click',e=>{const b=e.target.closest('[data-sv]');if(!b)return;const k=b.dataset.sv;sv=sv.includes(k)?sv.filter(x=>x!=k):[k,...sv];b.textContent=sv.includes(k)?'已收藏':'加入收藏';try{localStorage.setItem('tcm-saved',JSON.stringify(sv))}catch{}});
-Promise.all(['herbs','foods','recipes','books'].map(async f=>{D[f]=await get(f+'.json')})).then(()=>{addEventListener('hashchange',go);go(true)}).catch(()=>{app.innerHTML='<div class="w"><p>內容沒有載入成功，請檢查網路後重新整理。</p></div>'});
+Promise.all(['herbs','foods','recipes','books','qa'].map(async f=>{D[f]=await get(f+'.json')})).then(()=>{addEventListener('hashchange',go);go(true)}).catch(()=>{app.innerHTML='<div class="w"><p>內容沒有載入成功，請檢查網路後重新整理。</p></div>'});
 }</script></body></html>
